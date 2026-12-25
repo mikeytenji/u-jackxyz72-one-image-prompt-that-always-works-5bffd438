@@ -51,6 +51,12 @@ if (!lines[0].includes("one frayed red thread")) {
 if (!lines[1].includes("frayed red thread")) {
   fail("Line 2 must contain: frayed red thread");
 }
+if (!lines[0].startsWith("[subject]")) {
+  fail("Line 1 must start with [subject] so the prompt stays reusable");
+}
+if (!lines[1].endsWith(".")) {
+  fail("Line 2 must end with a period");
+}
 
 const botDir = process.env.MAKEFUN_BOT_DIR ?? process.cwd();
 const outputEnv = process.env.MAKEFUN_OUTPUT_DIR;
